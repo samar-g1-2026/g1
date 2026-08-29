@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uppercase & Lowercase Letters</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#e8fbf9,#fff9df);color:#173b3b;min-height:100vh}
+.top{background:#0d9f97;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center}
+.top a{color:#fff;text-decoration:none;font-weight:bold}.wrap{max-width:1050px;margin:30px auto;padding:0 20px}
+.panel{background:#fff;border-radius:26px;padding:30px;box-shadow:0 10px 35px #00000014;margin-bottom:22px;text-align:center}
+h1{font-size:clamp(28px,4vw,48px);margin:8px}.subtitle{font-size:18px;color:#5a7070}
+.progress{height:12px;background:#e4eeee;border-radius:20px;overflow:hidden;margin:20px 0}.bar{height:100%;width:0;background:#0d9f97;transition:.3s}
+.letter{font-size:110px;font-weight:800;margin:10px 0}.question{font-size:25px;font-weight:bold}
+.options{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:25px 0}.option{font-size:44px;font-weight:bold;width:110px;height:95px;border:3px solid #d5e8e6;background:#f8ffff;border-radius:18px;cursor:pointer;transition:.15s}.option:hover{transform:scale(1.05);border-color:#0d9f97}
+.message{font-size:22px;font-weight:bold;min-height:32px}.score{font-size:18px}.next,.restart{border:0;background:#0d9f97;color:#fff;padding:13px 25px;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer;margin:5px}.next:disabled{opacity:.4;cursor:not-allowed}
+.tip{background:#f0fbfa;padding:15px;border-radius:14px;margin-top:20px;font-size:16px}
+@media(max-width:600px){.letter{font-size:85px}.option{width:85px;height:80px;font-size:34px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="../../index.html">← Home</a><strong>Game 1</strong></div>
+<div class="wrap">
+<div class="panel">
+<h1>🔤 Uppercase & Lowercase</h1>
+<div class="subtitle">Choose the lowercase letter that matches the uppercase letter.</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="score">Question <span id="qnum">1</span> of 10 &nbsp;•&nbsp; Score: <span id="score">0</span></div>
+<div class="letter" id="letter">A</div>
+<div class="question">Which one is the lowercase letter?</div>
+<div class="options" id="options"></div>
+<div class="message" id="message"></div>
+<button class="next" id="next" disabled>Next Question →</button>
+<div class="tip">⭐ Remember: Uppercase letters are CAPITAL letters. Lowercase letters are small letters.</div>
+</div>
+</div>
+<script>
+const letters="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+let question=0,score=0,current="",answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function newQuestion(){
+  answered=false;$("next").disabled=true;$("message").textContent="";
+  question++; current=letters[Math.floor(Math.random()*letters.length)];
+  $("qnum").textContent=question;$("letter").textContent=current;
+  $("bar").style.width=((question-1)/10*100)+"%";
+  let wrong=shuffle(letters.filter(x=>x!==current)).slice(0,2);
+  let choices=shuffle([current,...wrong]);
+  $("options").innerHTML="";
+  choices.forEach(x=>{
+    const b=document.createElement("button");b.className="option";b.textContent=x.toLowerCase();
+    b.onclick=()=>answer(x,b);$("options").appendChild(b);
+  });
+}
+function answer(x,button){
+  if(answered)return;answered=true;
+  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+  if(x===current){score++;$("score").textContent=score;$("message").textContent="🎉 Great job! Correct!";}
+  else $("message").textContent="💡 Good try! The correct answer is "+current.toLowerCase()+".";
+  $("next").disabled=false;
+}
+$("next").onclick=()=>{if(question<10)newQuestion();else finish()};
+function finish(){
+  $("bar").style.width="100%";$("options").innerHTML="";
+  $("letter").textContent="🏆";$("question").textContent="";
+  $("message").innerHTML=`You finished!<br><strong>${score} / 10</strong> correct`;
+  $("next").textContent="Play Again";$("next").disabled=false;
+  $("next").onclick=()=>{question=0;score=0;$("score").textContent=0;$("next").textContent="Next Question →";newQuestion()};
+}
+newQuestion();
+</script>
+</body>
+</html>
