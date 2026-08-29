@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning Games</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4fbfa;color:#173b3b}
+header{background:#0d9f97;color:white;padding:28px 6%;text-align:center}
+header h1{margin:0;font-size:clamp(28px,4vw,46px)} header p{margin:8px 0 0;font-size:18px}
+.container{max-width:1100px;margin:40px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.card{background:white;border-radius:22px;padding:28px;text-align:center;box-shadow:0 8px 25px #00000012;transition:.2s;border:2px solid #e5f2f1}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #00000018}
+.icon{font-size:64px}.card h2{margin:12px 0 8px}.card p{color:#557070;min-height:45px}
+.btn{display:inline-block;background:#0d9f97;color:white;text-decoration:none;padding:13px 24px;border-radius:12px;font-weight:bold}
+.badge{display:inline-block;background:#fff1a8;color:#655500;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h1>English Learning Games</h1><p>Learn English • Play • Practice</p></header>
+<div class="container">
+  <h2>Choose a Game</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🔤</div><span class="badge">Game 1</span>
+      <h2>Uppercase & Lowercase</h2>
+      <p>Practice capital and small letters.</p>
+      <a class="btn" href="games/uppercase-lowercase/index.html">Play Game</a>
+    </div>
+    <!-- Add future games as new cards here -->
+  </div>
+</div>
+</body>
+</html>
